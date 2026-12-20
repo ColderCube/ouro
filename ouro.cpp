@@ -5,10 +5,12 @@
 #include "ouro.hpp"
 
 int main(int argc, char *argv[]) {
-    ouro::rebuild_self(std::span<char *>(argv, static_cast<size_t>(argc)));
-    ouro::Cmd c("echo", "hello world");
+    ouro::rebuild_self(argc, argv);
+    ouro::Cmd c("echo", "hello world from the echo");
     std::println("Hello world!!");
-    std::println("Hello from the cmd: {}", c);
+    std::println("The cmd: {}", c);
+    c.run();
+    ouro::TODO("Hello i forgot to implement this {} ", 12);
     // std::println("Bye world!!");
     std::println("how are you doing my brother {} {}", "this is second ", 1);
     return 0;
